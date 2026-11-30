@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Tournament BD</title>
-<meta property="og:site_name" content="Tournament BD">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090b">
-<title>Tournament bd | FFT BD</title>
+<title>FREE FIRE TOURNAMENT BD | FFT BD</title>
 <meta name="description" content="Join free community Free Fire esports tournaments in Bangladesh. Register your squad, follow match results and leaderboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +21,23 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.7px}.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:12px;border-radius:8px;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}.hidden{display:none!important}.msg{font-size:12px;margin-top:10px;padding:10px;border-radius:8px;display:none;line-height:1.5}.msg.ok{display:block;background:#0c2b20;color:#73e5b4}.msg.err{display:block;background:#351515;color:#ff9b9b}.admin-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.small{font-size:10px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:11px}.footerrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 @media(max-width:820px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--panel);padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:inline-block}.hero{padding:55px 0}.hero-grid{grid-template-columns:1fr}.hero-art{height:200px;grid-row:1}.art-ring{width:180px;height:180px}.art-inner{width:140px;height:140px;font-size:52px}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.admin-tools{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}}
 @media(max-width:540px){.brand{font-size:20px}.logo{width:38px;height:38px}.nav{min-height:65px}.navlinks{top:65px}.navright .langbtn{display:none}.hero h1{font-size:56px}.stats{gap:7px}.stat{padding:12px}.stat b{font-size:23px}.stat span{font-size:8px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}section{padding:46px 0}.section-head h2{font-size:36px}}
+
+/* FFT BD upgrade: accessible light theme and account dashboard */
+body.light{--bg:#f4f5f7;--panel:#ffffff;--panel2:#eceef2;--text:#17181c;--muted:#626875;--line:#d8dbe2;--shadow:0 12px 34px #1111;background:var(--bg);color:var(--text)}
+body.light header{background:#ffffffed;border-bottom-color:#00000012}
+body.light .hero{background:radial-gradient(ellipse at 78% 35%,#ff8b4930,transparent 36%),linear-gradient(115deg,#f5f5f7 20%,#fff2ec 65%,#ffe5d7)}
+body.light .hero p{color:#555}
+body.light .field input,body.light .field select,body.light .field textarea{background:#fff;color:#17181c}
+body.light .art-tag{background:#fff;color:#17181c}
+.navright .langbtn{min-width:44px}
+.account-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:15px}
+.account-stat{padding:17px;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
+.account-stat span{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.account-stat b{display:block;font:800 30px "Barlow Condensed";color:var(--orange);margin-top:5px}
+.account-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.pill-note{display:inline-block;padding:5px 9px;border-radius:30px;background:#ff6a0018;color:var(--orange);font-size:10px;font-weight:800}
+@media(max-width:700px){.account-grid{grid-template-columns:1fr 1fr}.account-columns{grid-template-columns:1fr}}
+@media(max-width:420px){.account-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -30,7 +45,7 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span class="logo">FFT</span><span>FFT BD<small>FREE FIRE TOURNAMENT BD</small></span></a>
 <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#tournaments">Tournaments</a><a href="#leaderboard">Leaderboard</a><a href="#results">Results</a><a href="#rules">Rules</a><a href="#support">Help</a><a href="#admin">Admin</a></nav>
-<div class="navright"><button class="iconbtn" id="themeBtn" type="button">☼</button><a class="btn primary" href="#register">REGISTER</a><button class="iconbtn menu" id="menuBtn" type="button">☰</button></div>
+<div class="navright"><button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle theme">☼</button><button class="iconbtn langbtn" id="langBtn" type="button" aria-label="Change language">বাংলা</button><a class="btn primary" href="#register">REGISTER</a><button class="iconbtn menu" id="menuBtn" type="button">☰</button></div>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">BANGLADESH • FREE FIRE ESPORTS</div><h1>FREE FIRE<br><span>TOURNAMENT</span><br>BD.</h1><p>Compete. Conquer. Become Champion. Join the battlefield, build your squad and prove your team belongs at the top.</p><div class="hero-actions"><a class="btn primary" href="#register">REGISTER YOUR TEAM ↗</a><a class="btn" href="#tournaments">EXPLORE TOURNAMENTS</a></div></div><div class="hero-art"><div class="art-ring"><div class="art-inner">FFT</div></div><div class="art-tag">DROP IN. FIGHT FAIR. WIN BIG.</div></div></div></section>
@@ -47,6 +62,12 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
 <div class="field"><label>Player 4 name *</label><input id="p4name" required maxlength="40"></div><div class="field"><label>Player 4 UID *</label><input id="p4uid" required inputmode="numeric" pattern="[0-9]{5,20}" maxlength="20"></div>
 <div class="field full"><label>Substitute player (optional)</label><input id="subPlayer" maxlength="100" placeholder="Name and UID"></div>
 </div><p class="notice">Share contact details only when necessary and with permission from a parent or guardian. Do not submit passwords, payment PINs or OTPs.</p><button class="btn primary" type="submit" style="width:100%">SUBMIT REGISTRATION ↗</button><div id="regMsg" class="msg"></div></form></div></div></section>
+<section id="account"><div class="wrap"><div class="section-head"><div><div class="kicker">PLAYER CONTROL CENTER</div><h2>MY ACCOUNT</h2></div><p>Your tournament activity, account balance and recent sign-in activity in one place.</p></div>
+<div class="panel" id="accountLoggedOut"><p class="notice">Sign in to view your player dashboard, registration history and account activity.</p><a class="btn primary" href="#register">SIGN IN / CREATE ACCOUNT</a></div>
+<div id="accountDashboard" class="hidden"><div class="account-grid"><div class="account-stat"><span>Wallet balance</span><b id="walletBalance">৳0</b></div><div class="account-stat"><span>My registrations</span><b id="myRegCount">0</b></div><div class="account-stat"><span>Account status</span><b style="font-size:20px">ACTIVE</b></div></div>
+<div class="account-columns"><div class="panel"><h3>REGISTRATION HISTORY</h3><div class="tablewrap"><table><thead><tr><th>Tournament</th><th>Team</th><th>Status</th><th>Submitted</th></tr></thead><tbody id="myRegistrations"><tr><td colspan="4">Loading…</td></tr></tbody></table></div></div>
+<div class="panel"><h3>WALLET TRANSACTIONS</h3><p class="small">Balance is calculated from authorized ledger entries. This is not a payment gateway.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Details</th><th>Amount</th></tr></thead><tbody id="walletHistory"><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div></div>
+<div class="panel" style="margin-top:15px"><h3>RECENT LOGIN ACTIVITY</h3><p class="small">Shows sign-in activity recorded by this browser. It is not a complete list of active sessions and cannot remotely sign out other devices.</p><div class="tablewrap"><table><thead><tr><th>Device / Browser</th><th>Sign-in time</th></tr></thead><tbody id="loginHistory"><tr><td colspan="2">Loading…</td></tr></tbody></table></div></div></div></div></section>
 <section id="leaderboard"><div class="wrap"><div class="section-head"><div><div class="kicker">PROVE YOUR POSITION</div><h2>LEADERBOARD</h2></div><p>Rankings are calculated from published match results. Total points = kills + placement points.</p></div><div class="field" style="max-width:320px;margin-bottom:13px"><label>Select tournament</label><select id="leaderTournament"><option value="">Select tournament</option></select></div><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Team</th><th>Matches</th><th>Kills</th><th>Placement</th><th>Total</th></tr></thead><tbody id="leaderBody"><tr><td colspan="6">Select a tournament to view rankings.</td></tr></tbody></table></div></div></section>
 <section id="results"><div class="wrap"><div class="section-head"><div><div class="kicker">AFTER THE BATTLE</div><h2>MATCH RESULTS</h2></div><p>Published match scores and placements.</p></div><div class="tablewrap"><table><thead><tr><th>Tournament</th><th>Match</th><th>Team</th><th>Position</th><th>Kills</th><th>Points</th></tr></thead><tbody id="resultsBody"><tr><td colspan="6">Loading results…</td></tr></tbody></table></div></div></section>
 <section id="rules"><div class="wrap"><div class="section-head"><div><div class="kicker">PLAY FAIR. PLAY SMART.</div><h2>TOURNAMENT RULES</h2></div></div><div class="grid2"><div class="panel"><h3>REGISTRATION REQUIREMENTS</h3><p class="notice">• A team must submit four main players.<br>• Each player must provide their correct in-game UID.<br>• One optional substitute may be listed.<br>• The captain is responsible for team communication.<br>• Wait for admin approval before treating a slot as confirmed.</p></div><div class="panel"><h3>FAIR-PLAY POLICY</h3><p class="notice">• No hacks, scripts, exploits or unauthorized tools.<br>• No impersonation or account sharing.<br>• Follow match room instructions and schedule.<br>• Respect players and administrators.<br>• Admins may review reports and disqualify teams for verified rule violations.</p></div></div></div></section>
@@ -55,6 +76,7 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
 <div class="panel"><h3>CREATE TOURNAMENT</h3><form id="tournamentForm" class="formgrid"><div class="field full"><label>Tournament name</label><input id="newTName" required maxlength="80"></div><div class="field full"><label>Date & time</label><input id="newTDate" type="datetime-local" required></div><div class="field"><label>Entry fee</label><input value="FREE" disabled></div><div class="field"><label>Rewards description</label><input id="newPrize" maxlength="80" placeholder="e.g. Certificate and trophy"></div><div class="field"><label>Team slots</label><input id="newSlots" type="number" min="1" max="500" value="12" required></div><div class="field"><label>Status</label><select id="newStatus"><option value="open">Open</option><option value="full">Full</option><option value="completed">Completed</option></select></div><div class="field full"><button class="btn primary">CREATE TOURNAMENT</button></div></form></div>
 <div class="panel"><h3>POST ANNOUNCEMENT</h3><form id="announcementForm" class="formgrid"><div class="field full"><label>Title</label><input id="annTitle" required maxlength="100"></div><div class="field full"><label>Message</label><textarea id="annBody" rows="4" required maxlength="2000"></textarea></div><div class="field full"><button class="btn primary">PUBLISH</button></div></form><div id="adminMsg" class="msg"></div></div></div>
 <div class="panel" style="margin-top:15px"><h3>TEAM REGISTRATIONS</h3><div class="tablewrap"><table><thead><tr><th>Team</th><th>Tournament</th><th>Captain</th><th>Status</th><th>Action</th></tr></thead><tbody id="adminRegs"><tr><td colspan="5">Loading…</td></tr></tbody></table></div></div>
+<div class="panel" style="margin-top:15px"><h3>PLAYER WALLET ADJUSTMENT</h3><p class="small">Admin-only ledger entry. Add a positive amount for credit or a negative amount for debit. Keep a clear note for every adjustment.</p><form id="walletAdminForm" class="formgrid"><div class="field"><label>Player user ID</label><input id="walletUserId" required placeholder="Supabase Auth user UUID"></div><div class="field"><label>Amount (৳)</label><input id="walletAmount" type="number" step="0.01" required placeholder="e.g. 100 or -50"></div><div class="field full"><label>Reason / reference</label><input id="walletNote" required maxlength="160" placeholder="Tournament prize / correction / refund"></div><div class="field full"><button class="btn primary">POST LEDGER ENTRY</button></div></form></div>
 <div class="panel" style="margin-top:15px"><h3>ADD MATCH RESULT</h3><form id="resultForm" class="formgrid"><div class="field"><label>Tournament</label><select id="resultTournament" required></select></div><div class="field"><label>Team name</label><input id="resultTeam" required maxlength="40"></div><div class="field"><label>Match number</label><input id="resultMatch" type="number" min="1" required></div><div class="field"><label>Final position</label><input id="resultPosition" type="number" min="1" max="100" required></div><div class="field"><label>Kills</label><input id="resultKills" type="number" min="0" required></div><div class="field"><label>Placement points</label><input id="resultPlacement" type="number" min="0" required></div><div class="field full"><button class="btn primary">PUBLISH RESULT</button></div></form></div></div></div></section>
 </main>
 <footer><div class="wrap footerrow"><span>© <span id="year"></span> FREE FIRE TOURNAMENT BD</span><span>Community esports • Bangladesh</span></div></footer>
@@ -63,7 +85,7 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
   const SUPABASE_URL = "https://zbegrpjdfjghknxfoslc.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_St2zVzDMWhFKwO2uy4gx9w_Bwlfnqk2";
   const $ = id => document.getElementById(id);
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let db = null;
   let tournaments = [];
   let currentUser = null;
   let isAdmin = false;
@@ -76,9 +98,15 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
   const showError = (where, error) => { console.error(where,error); message(where, error?.message || "Something went wrong. Please try again."); };
 
   $("year").textContent = new Date().getFullYear();
+  const savedTheme=localStorage.getItem("fftbd-theme"); if(savedTheme==="light")document.body.classList.add("light");
+  $("themeBtn").textContent=document.body.classList.contains("light")?"☾":"☼";
+  $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");localStorage.setItem("fftbd-theme",light?"light":"dark");$("themeBtn").textContent=light?"☾":"☼";});
+  let language=localStorage.getItem("fftbd-language")||"en";
+  const translations={bn:{"Home":"হোম","Tournaments":"টুর্নামেন্ট","Leaderboard":"লিডারবোর্ড","Results":"ফলাফল","Rules":"নিয়মাবলি","Help":"সহায়তা","Admin":"অ্যাডমিন","MY ACCOUNT":"আমার অ্যাকাউন্ট","UPCOMING TOURNAMENTS":"আসন্ন টুর্নামেন্ট","LEADERBOARD":"লিডারবোর্ড","MATCH RESULTS":"ম্যাচের ফলাফল","TOURNAMENT RULES":"টুর্নামেন্টের নিয়ম","HELP & SUPPORT":"সাহায্য ও যোগাযোগ","ADMIN CONTROL ROOM":"অ্যাডমিন কন্ট্রোল রুম"},en:{}};
+  function applyLanguage(){document.documentElement.lang=language;$("langBtn").textContent=language==="en"?"বাংলা":"English";document.querySelectorAll("#navlinks a").forEach(a=>{const key=a.textContent.trim();if(language==="bn"&&translations.bn[key])a.textContent=translations.bn[key];else if(language==="en"){const back={"হোম":"Home","টুর্নামেন্ট":"Tournaments","লিডারবোর্ড":"Leaderboard","ফলাফল":"Results","নিয়মাবলি":"Rules","সহায়তা":"Help","অ্যাডমিন":"Admin"};if(back[key])a.textContent=back[key];}});document.querySelectorAll("h2").forEach(h=>{const key=h.textContent.trim();if(language==="bn"&&translations.bn[key])h.textContent=translations.bn[key];else if(language==="en"){const back={"আমার অ্যাকাউন্ট":"MY ACCOUNT","আসন্ন টুর্নামেন্ট":"UPCOMING TOURNAMENTS","ম্যাচের ফলাফল":"MATCH RESULTS","টুর্নামেন্টের নিয়ম":"TOURNAMENT RULES","সাহায্য ও যোগাযোগ":"HELP & SUPPORT","অ্যাডমিন কন্ট্রোল রুম":"ADMIN CONTROL ROOM"};if(back[key])h.textContent=back[key];}});}
+  applyLanguage();$("langBtn").addEventListener("click",()=>{language=language==="en"?"bn":"en";localStorage.setItem("fftbd-language",language);applyLanguage();});
   $("menuBtn").addEventListener("click", () => $("navlinks").classList.toggle("open"));
   document.querySelectorAll("#navlinks a").forEach(a=>a.addEventListener("click",()=>$("navlinks").classList.remove("open")));
-  $("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");});
   $("accountBtn")?.addEventListener("click",()=>location.hash="#register");
 
   async function loadTournaments(){
@@ -118,12 +146,29 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
   }
   $("leaderTournament").addEventListener("change",loadLeaderboard);
 
+  function deviceLabel(){const ua=navigator.userAgent||"";let os=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac OS/i.test(ua)?"macOS":"Other OS";let browser=/Edg\//i.test(ua)?"Edge":/Firefox\//i.test(ua)?"Firefox":/Chrome\//i.test(ua)?"Chrome":/Safari\//i.test(ua)?"Safari":"Browser";return os+" • "+browser;}
+  async function recordLogin(){if(!currentUser)return;const {error}=await db.from("login_activity").insert({user_id:currentUser.id,device_label:deviceLabel()});if(error)console.warn("Login activity was not recorded:",error.message);}
+  async function loadPlayerDashboard(){
+    if(!currentUser||!db)return;
+    const {data:regs,error:regErr}=await db.from("registrations").select("id,tournament_id,team_name,status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+    const names=Object.fromEntries(tournaments.map(t=>[t.id,t.name]));
+    $("myRegCount").textContent=regErr?"—":(regs||[]).length;
+    $("myRegistrations").innerHTML=regErr?'<tr><td colspan="4">Could not load registration history.</td></tr>':regs?.length?regs.map(r=>`<tr><td>${esc(names[r.tournament_id]||"Tournament")}</td><td>${esc(r.team_name)}</td><td>${esc(r.status)}</td><td>${esc(dateText(r.created_at))}</td></tr>`).join(""):'<tr><td colspan="4">No registrations yet.</td></tr>';
+    const {data:tx,error:txErr}=await db.from("wallet_transactions").select("amount,note,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+    const balance=(tx||[]).reduce((sum,x)=>sum+Number(x.amount||0),0);$("walletBalance").textContent=txErr?"—":"৳"+balance.toLocaleString("en-BD",{maximumFractionDigits:2});
+    $("walletHistory").innerHTML=txErr?'<tr><td colspan="3">Wallet ledger is not configured yet. Run the account upgrade SQL.</td></tr>':tx?.length?tx.map(x=>`<tr><td>${esc(dateText(x.created_at))}</td><td>${esc(x.note||"Transaction")}</td><td style="color:${Number(x.amount)>=0?'#20b981':'#ef4444'}">${Number(x.amount)>=0?'+':''}৳${esc(Number(x.amount).toLocaleString("en-BD",{maximumFractionDigits:2}))}</td></tr>`).join(""):'<tr><td colspan="3">No transactions. Starting balance: ৳0.</td></tr>';
+    const {data:logs,error:logErr}=await db.from("login_activity").select("device_label,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(20);
+    $("loginHistory").innerHTML=logErr?'<tr><td colspan="2">Login history table is not configured yet. Run the account upgrade SQL.</td></tr>':logs?.length?logs.map(x=>`<tr><td>${esc(x.device_label)}</td><td>${esc(dateText(x.created_at))}</td></tr>`).join(""):'<tr><td colspan="2">No recorded login activity yet.</td></tr>';
+  }
+
   async function refreshAuth(){
     const {data}=await db.auth.getSession();
     currentUser=data.session?.user||null;
     $("authLoggedOut").classList.toggle("hidden",!!currentUser);
     $("authLoggedIn").classList.toggle("hidden",!currentUser);
     $("userEmail").textContent=currentUser?.email||"";
+    $("accountLoggedOut").classList.toggle("hidden",!!currentUser);$("accountDashboard").classList.toggle("hidden",!currentUser);
+    if(currentUser) await loadPlayerDashboard();
     isAdmin=false;
     $("adminPanel").classList.add("hidden");
     $("adminGate").classList.remove("hidden");
@@ -145,14 +190,14 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
     if(!email||password.length<8){message("authMsg","Enter a valid email and a password with at least 8 characters.");return;}
     const {data,error}=await db.auth.signUp({email,password});
     if(error){showError("authMsg",error);return;}
-    if(data.session){message("authMsg","Account created and signed in.",true);await refreshAuth();}
+    if(data.session){message("authMsg","Account created and signed in.",true);await refreshAuth();await recordLogin();await loadPlayerDashboard();}
     else message("authMsg","Account created. Check your email for the confirmation link, then sign in.",true);
   });
   $("signInBtn").addEventListener("click",async()=>{
     clearMessage("authMsg");
     const {data,error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});
     if(error){showError("authMsg",error);return;}
-    message("authMsg","Signed in successfully.",true);await refreshAuth();
+    message("authMsg","Signed in successfully.",true);await refreshAuth();await recordLogin();await loadPlayerDashboard();
   });
   $("signOutBtn").addEventListener("click",async()=>{const {error}=await db.auth.signOut();if(error)showError("authMsg",error);else{message("authMsg","Signed out.",true);await refreshAuth();}});
   db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0);});
@@ -211,8 +256,11 @@ section{padding:62px 0}.section-head{display:flex;justify-content:space-between;
     message("adminMsg","Match result published.",true);$("resultForm").reset();await loadResults();await loadLeaderboard();
   });
 
+  $("walletAdminForm").addEventListener("submit",async e=>{e.preventDefault();clearMessage("adminMsg");if(!isAdmin){message("adminMsg","Admin permission required.");return;}const amount=Number($("walletAmount").value);if(!Number.isFinite(amount)||amount===0){message("adminMsg","Enter a non-zero amount.");return;}const {error}=await db.from("wallet_transactions").insert({user_id:$("walletUserId").value.trim(),amount,note:$("walletNote").value.trim(),created_by:currentUser.id});if(error){showError("adminMsg",error);return;}message("adminMsg","Wallet ledger entry added.",true);$("walletAdminForm").reset();});
+
   async function init(){
     if(!window.supabase){$("tournamentCards").innerHTML='<div class="panel">Supabase library failed to load. Refresh the page.</div>';return;}
+    db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
     await loadTournaments();await loadAnnouncements();await loadResults();await refreshAuth();
   }
   init();
